@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-The site will be available at [http://localhost:3000](http://localhost:3000).
+The site will be available at [https://arnaugiro.com](https://arnaugiro.com).
 
 ### Build
 
