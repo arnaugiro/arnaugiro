@@ -14,6 +14,7 @@ export interface ContentItem {
   thumbnail?: string;
   images?: string[];
   category: string;
+  year?: string;
   externalUrl?: string;
   content: string;
 }
@@ -40,6 +41,7 @@ export function getContentByCategory(category: string): ContentItem[] {
       thumbnail: data.thumbnail || "",
       images: data.images || [],
       category,
+      year: data.year || "",
       externalUrl: data.externalUrl || "",
       content,
     };
@@ -70,6 +72,7 @@ export function getContentBySlug(
     thumbnail: data.thumbnail || "",
     images: data.images || [],
     category,
+    year: data.year || "",
     externalUrl: data.externalUrl || "",
     content,
   };

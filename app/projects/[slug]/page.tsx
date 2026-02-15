@@ -85,17 +85,21 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <h1 className="text-4xl font-bold">{item.title}</h1>
       </div>
 
-      {/* Website link */}
-      {item.website && (
+      {/* Website link + year */}
+      {(item.website || item.year) && (
         <p className="text-sm mb-8" style={{ color: "#999" }}>
-          <a
-            href={item.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline"
-          >
-            {item.website.replace(/https?:\/\//, "")}
-          </a>
+          {item.website && (
+            <a
+              href={item.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline"
+            >
+              {item.website.replace(/https?:\/\//, "")}
+            </a>
+          )}
+          {item.website && item.year && " \u00B7 "}
+          {item.year}
         </p>
       )}
 

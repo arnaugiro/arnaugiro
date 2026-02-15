@@ -155,7 +155,7 @@ export default function AboutPage() {
                 Head of Product | AZA Finance
               </h5>
               <p className="text-sm mb-0.5" style={{ color: "#999" }}>
-                Oct 2019 &ndash; Present &middot; Nairobi, Kenya
+                Oct 2019 &ndash; Dec 2025 &middot; Nairobi, Kenya
               </p>
               <p className="text-sm mb-3" style={{ color: "#999" }}>
                 azafinance.com &middot; FX, Payments and Treasury for African

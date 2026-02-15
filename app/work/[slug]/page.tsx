@@ -66,6 +66,8 @@ export default async function WorkDetailPage({ params }: PageProps) {
             {item.website.replace(/https?:\/\//, "")}
           </a>
         )}
+        {(item.company || item.website) && item.year && " \u00B7 "}
+        {item.year}
       </p>
 
       <div className="text-base" style={{ color: "#1a1a1a" }}>
