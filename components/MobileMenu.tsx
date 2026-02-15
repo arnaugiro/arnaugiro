@@ -22,8 +22,8 @@ export default function MobileMenu({
   if (!isOpen) return null;
 
   return (
-    <nav className="px-6 pb-6 font-[family-name:var(--font-roboto-slab)]">
-      <div className="max-w-5xl mx-auto flex flex-col md:flex-row md:justify-center md:gap-6 gap-4">
+    <nav className="absolute left-0 right-0 bg-white px-6 pb-6 shadow-md font-[family-name:var(--font-roboto-slab)]">
+      <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:justify-center md:gap-6 gap-4">
         {navItems.map((item) =>
           item.external ? (
             <a

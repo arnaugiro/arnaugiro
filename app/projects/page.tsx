@@ -26,13 +26,13 @@ export default function ProjectsPage() {
           />
           <h3
             className="font-normal font-[family-name:var(--font-slab)]"
-            style={{ color: "#f3e941", fontSize: "24px" }}
+            style={{ color: "#f3e941", fontSize: "28px" }}
           >
             Projects
           </h3>
         </div>
         <div className="md:w-[85%]">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {projects.map((item) => (
               <PortfolioCard
                 key={item.slug}

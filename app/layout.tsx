@@ -77,7 +77,7 @@ export default function RootLayout({
       <body className="min-h-screen">
         <GoogleAnalytics />
         <Header />
-        <main className="max-w-5xl mx-auto px-6 py-8">{children}</main>
+        <main className="max-w-6xl mx-auto px-6 py-8">{children}</main>
       </body>
     </html>
   );

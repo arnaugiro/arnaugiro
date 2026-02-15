@@ -50,10 +50,10 @@ export default async function WorkDetailPage({ params }: PageProps) {
             className="object-contain h-10 w-auto shrink-0"
           />
         )}
-        <h1 className="text-3xl font-bold">{item.title}</h1>
+        <h1 className="text-4xl font-bold">{item.title}</h1>
       </div>
 
-      <p className="text-xs mb-8" style={{ color: "#999" }}>
+      <p className="text-sm mb-8" style={{ color: "#999" }}>
         {item.company}
         {item.company && item.website && " \u00B7 "}
         {item.website && (
@@ -68,7 +68,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
         )}
       </p>
 
-      <div className="text-sm" style={{ color: "#1a1a1a" }}>
+      <div className="text-base" style={{ color: "#1a1a1a" }}>
         <MDXContent source={item.content} />
       </div>
 

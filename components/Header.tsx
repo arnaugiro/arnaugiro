@@ -22,8 +22,8 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="w-full">
-      <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+    <header className="w-full relative z-50">
+      <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link href="/">
           <Image
             src="/images/madly_favicon-300x300.png"

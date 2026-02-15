@@ -26,7 +26,7 @@ export default function StoriesPage() {
           />
           <h3
             className="font-normal font-[family-name:var(--font-slab)]"
-            style={{ color: "#e8488b", fontSize: "24px" }}
+            style={{ color: "#e8488b", fontSize: "28px" }}
           >
             Stories
           </h3>

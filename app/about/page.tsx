@@ -31,7 +31,7 @@ function AboutSection({
           />
           <h4
             className="font-normal font-[family-name:var(--font-slab)]"
-            style={{ color: accentColor, fontSize: "24px" }}
+            style={{ color: accentColor, fontSize: "28px" }}
           >
             {title}
           </h4>
@@ -46,7 +46,7 @@ export default function AboutPage() {
   return (
     <div className="about-page -mx-6 -mt-8">
       {/* Title section */}
-      <div className="max-w-5xl mx-auto px-6 pt-12 pb-8">
+      <div className="max-w-6xl mx-auto px-6 pt-12 pb-8">
         <div className="flex flex-col md:flex-row md:items-end gap-4 md:gap-0">
           {/* Left column: portrait */}
           <div className="md:w-[15%] shrink-0">
@@ -63,7 +63,7 @@ export default function AboutPage() {
             <div className="flex items-center gap-4">
               <h1
                 className="font-bold leading-tight"
-                style={{ fontSize: "2.5rem", color: "#1a1a1a" }}
+                style={{ fontSize: "3rem", color: "#1a1a1a" }}
               >
                 I&apos;m Arnau Gir&oacute;
               </h1>
@@ -108,36 +108,36 @@ export default function AboutPage() {
       </div>
 
       {/* Content sections */}
-      <div className="max-w-5xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-6">
         {/* Bio section */}
         <AboutSection title="Bio" accentColor="#e8488b">
           <div style={{ color: "#1a1a1a" }}>
-            <h5 className="font-bold text-lg mb-3" style={{ color: "#1a1a1a" }}>
+            <h5 className="font-bold text-xl mb-3" style={{ color: "#1a1a1a" }}>
               Product Leader building fintech in Africa
             </h5>
-            <p className="text-sm mb-3 leading-relaxed">
+            <p className="text-base mb-3 leading-relaxed">
               10+ years building fintech B2B and API products. Formed and led
               Product, Design and Data teams of 20+ people. Passionate about
               startups, crypto enthusiast and AI student.
             </p>
-            <p className="text-sm mb-3 leading-relaxed">
+            <p className="text-base mb-3 leading-relaxed">
               I love the energy that comes with startups &ndash; the innovation
               and the disruption of the status quo, challenging how people live
               and work.
             </p>
-            <p className="text-sm mb-3 leading-relaxed">
+            <p className="text-base mb-3 leading-relaxed">
               My focus is on African markets, where I see great potential over
               the next 50 years driven by the growing young population.
             </p>
-            <p className="text-sm mb-3 leading-relaxed">
+            <p className="text-base mb-3 leading-relaxed">
               I believe crypto and stablecoins are financial game changers in
               emerging markets.
             </p>
-            <p className="text-sm mb-5 leading-relaxed">
+            <p className="text-base mb-5 leading-relaxed">
               Currently exploring AI to capture this platform shift opportunity.
             </p>
-            <p className="text-sm mb-1">Experience in:</p>
-            <ul className="text-sm list-disc pl-4 space-y-0.5">
+            <p className="text-base mb-1">Experience in:</p>
+            <ul className="text-base list-disc pl-4 space-y-0.5">
               <li>B2B fintech product development</li>
               <li>API strategy and implementation</li>
               <li>Leading product and design teams at scale</li>
@@ -151,25 +151,25 @@ export default function AboutPage() {
         <AboutSection title="Exp" accentColor="#43acf1">
           <div className="space-y-6" style={{ color: "#1a1a1a" }}>
             <div>
-              <h5 className="font-bold text-lg mb-0.5" style={{ color: "#1a1a1a" }}>
+              <h5 className="font-bold text-xl mb-0.5" style={{ color: "#1a1a1a" }}>
                 Head of Product | AZA Finance
               </h5>
-              <p className="text-xs mb-0.5" style={{ color: "#999" }}>
+              <p className="text-sm mb-0.5" style={{ color: "#999" }}>
                 Oct 2019 &ndash; Present &middot; Nairobi, Kenya
               </p>
-              <p className="text-xs mb-3" style={{ color: "#999" }}>
+              <p className="text-sm mb-3" style={{ color: "#999" }}>
                 azafinance.com &middot; FX, Payments and Treasury for African
                 markets
               </p>
-              <p className="text-sm mb-3 leading-relaxed">
+              <p className="text-base mb-3 leading-relaxed">
                 Leading Product, Design, and Data departments for
                 Africa&apos;s leading B2B &amp; B2B2C cross-border payments
                 platform. Responsible for product vision, strategy, and
                 portfolio management across 15+ African markets, driving
                 partnerships with blue-chip financial institutions.
               </p>
-              <p className="text-sm mb-1 font-medium">Key Achievements:</p>
-              <ul className="text-sm list-disc pl-4 space-y-0.5">
+              <p className="text-base mb-1 font-medium">Key Achievements:</p>
+              <ul className="text-base list-disc pl-4 space-y-0.5">
                 <li>Scaled API product from inception to $300M monthly transaction volume with 500+ transactions/month</li>
                 <li>Expanded market penetration across 5 core African markets from $100K to $10M in transaction value</li>
                 <li>Successfully launched 10+ new African markets, establishing AZA as one of the continent&apos;s leading FX, payments and treasury solutions</li>
@@ -179,25 +179,25 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <h5 className="font-bold text-lg mb-0.5" style={{ color: "#1a1a1a" }}>
+              <h5 className="font-bold text-xl mb-0.5" style={{ color: "#1a1a1a" }}>
                 Lead Product Manager | BitPesa
               </h5>
-              <p className="text-xs mb-0.5" style={{ color: "#999" }}>
+              <p className="text-sm mb-0.5" style={{ color: "#999" }}>
                 Jan 2019 &ndash; Oct 2019 &middot; London, UK
               </p>
-              <p className="text-xs mb-3" style={{ color: "#999" }}>
+              <p className="text-sm mb-3" style={{ color: "#999" }}>
                 bitpesa.co &middot; Blockchain-based cross-border payments in
                 Africa
               </p>
-              <p className="text-sm mb-3 leading-relaxed">
+              <p className="text-base mb-3 leading-relaxed">
                 Led a 6-person Product and Analytics team, developing product
                 strategy for Africa&apos;s pioneering blockchain-based payment
                 platform. Managed end-to-end product portfolio and drove
                 innovation initiatives during the company&apos;s expansion
                 phase.
               </p>
-              <p className="text-sm mb-1 font-medium">Key Achievements:</p>
-              <ul className="text-sm list-disc pl-4 space-y-0.5">
+              <p className="text-base mb-1 font-medium">Key Achievements:</p>
+              <ul className="text-base list-disc pl-4 space-y-0.5">
                 <li>Scaled team by 3x in one quarter while maintaining product velocity and quality standards</li>
                 <li>Successfully relaunched TradeBFX product, expanding trading capabilities for institutional clients</li>
                 <li>Established product management best practices and agile methodologies across the organisation</li>
@@ -205,25 +205,25 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <h5 className="font-bold text-lg mb-0.5" style={{ color: "#1a1a1a" }}>
+              <h5 className="font-bold text-xl mb-0.5" style={{ color: "#1a1a1a" }}>
                 Product Analytics Manager | BitPesa
               </h5>
-              <p className="text-xs mb-0.5" style={{ color: "#999" }}>
+              <p className="text-sm mb-0.5" style={{ color: "#999" }}>
                 Oct 2017 &ndash; Dec 2018 &middot; London, UK
               </p>
-              <p className="text-xs mb-3" style={{ color: "#999" }}>
+              <p className="text-sm mb-3" style={{ color: "#999" }}>
                 bitpesa.co &middot; Blockchain-based cross-border payments in
                 Africa
               </p>
-              <p className="text-sm mb-3 leading-relaxed">
+              <p className="text-base mb-3 leading-relaxed">
                 Data architecture and analytics optimisation. Discovery and
                 delivery using agile. Architected comprehensive data infrastructure and analytics
                 optimisation strategies. Led discovery and delivery processes
                 using agile methodologies to drive data-informed product
                 decisions across the company.
               </p>
-              <p className="text-sm mb-1 font-medium">Key Achievements:</p>
-              <ul className="text-sm list-disc pl-4 space-y-0.5">
+              <p className="text-base mb-1 font-medium">Key Achievements:</p>
+              <ul className="text-base list-disc pl-4 space-y-0.5">
                 <li>Created a robust data events ecosystem, enabling real-time analytics and business intelligence</li>
                 <li>Led BFX product launch and internal tooling revamp, improving user experience and transaction efficiency</li>
                 <li>Implemented advanced analytics frameworks that reduced decision-making cycles by 50%</li>
@@ -231,23 +231,23 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <h5 className="font-bold text-lg mb-0.5" style={{ color: "#1a1a1a" }}>
+              <h5 className="font-bold text-xl mb-0.5" style={{ color: "#1a1a1a" }}>
                 Product Owner | Bandit
               </h5>
-              <p className="text-xs mb-0.5" style={{ color: "#999" }}>
+              <p className="text-sm mb-0.5" style={{ color: "#999" }}>
                 Jan 2016 &ndash; Aug 2017 &middot; Barcelona, Spain
               </p>
-              <p className="text-xs mb-3" style={{ color: "#999" }}>
+              <p className="text-sm mb-3" style={{ color: "#999" }}>
                 bandit.io &middot; HR platform for top digital talent
               </p>
-              <p className="text-sm mb-3 leading-relaxed">
+              <p className="text-base mb-3 leading-relaxed">
                 Drove end-to-end product vision, discovery, and delivery for an
                 innovative HR talent platform. Managed product backlog
                 optimisation and prioritisation strategies focused and user
                 retention and acquisition.
               </p>
-              <p className="text-sm mb-1 font-medium">Key Achievements:</p>
-              <ul className="text-sm list-disc pl-4 space-y-0.5">
+              <p className="text-base mb-1 font-medium">Key Achievements:</p>
+              <ul className="text-base list-disc pl-4 space-y-0.5">
                 <li>Orchestrated successful Nubelo-to-Freelancer acquisition, managing user migration</li>
                 <li>Launched Bandit platform from concept to market (web and mobile applications) with 100K+ registered users</li>
                 <li>Developed growth hacking Chrome extensions that increased time-efficiency by 150%</li>
@@ -256,24 +256,24 @@ export default function AboutPage() {
             </div>
 
             <div>
-              <h5 className="font-bold text-lg mb-0.5" style={{ color: "#1a1a1a" }}>
+              <h5 className="font-bold text-xl mb-0.5" style={{ color: "#1a1a1a" }}>
                 Product Manager | Nubelo
               </h5>
-              <p className="text-xs mb-0.5" style={{ color: "#999" }}>
+              <p className="text-sm mb-0.5" style={{ color: "#999" }}>
                 Feb 2015 &ndash; Dec 2016 &middot; Barcelona, Spain
               </p>
-              <p className="text-xs mb-3" style={{ color: "#999" }}>
+              <p className="text-sm mb-3" style={{ color: "#999" }}>
                 nubelo.com &middot; Freelance Marketplace
               </p>
-              <p className="text-sm mb-3 leading-relaxed">
+              <p className="text-base mb-3 leading-relaxed">
                 Managed product strategy for leading freelance marketplace
                 serving 1M+ professionals globally. Conducted comprehensive
                 benchmarking, user feedback analysis, and A/B testing to define
                 and develop new functionalities across multiple device
                 platforms.
               </p>
-              <p className="text-sm mb-1 font-medium">Key Achievements:</p>
-              <ul className="text-sm list-disc pl-4 space-y-0.5">
+              <p className="text-base mb-1 font-medium">Key Achievements:</p>
+              <ul className="text-base list-disc pl-4 space-y-0.5">
                 <li>Executed a major strategic pivot integrating full-time job opportunities, triplicating the total addressable market</li>
                 <li>Launched a hybrid mobile application (iOS and Android), achieving 100K+ downloads in the first year</li>
                 <li>Introduced company review feature, improving platform trust scores by 100%</li>
@@ -287,10 +287,10 @@ export default function AboutPage() {
         <AboutSection title="Skills" accentColor="#f3e941">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <h5 className="font-bold text-lg mb-2" style={{ color: "#1a1a1a" }}>
+              <h5 className="font-bold text-xl mb-2" style={{ color: "#1a1a1a" }}>
                 Product Leadership
               </h5>
-              <ul className="list-disc pl-4 space-y-1 text-sm" style={{ color: "#1a1a1a" }}>
+              <ul className="list-disc pl-4 space-y-1 text-base" style={{ color: "#1a1a1a" }}>
                 <li>Agile Frameworks</li>
                 <li>Goals Setting</li>
                 <li>Product Org</li>
@@ -299,10 +299,10 @@ export default function AboutPage() {
               </ul>
             </div>
             <div>
-              <h5 className="font-bold text-lg mb-2" style={{ color: "#1a1a1a" }}>
+              <h5 className="font-bold text-xl mb-2" style={{ color: "#1a1a1a" }}>
                 Fintech Experience
               </h5>
-              <ul className="list-disc pl-4 space-y-1 text-sm" style={{ color: "#1a1a1a" }}>
+              <ul className="list-disc pl-4 space-y-1 text-base" style={{ color: "#1a1a1a" }}>
                 <li>APIs</li>
                 <li>Crypto &amp; Blockchain</li>
                 <li>FX &amp; Treasury</li>

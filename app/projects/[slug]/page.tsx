@@ -82,12 +82,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             className="object-contain h-10 w-auto shrink-0"
           />
         )}
-        <h1 className="text-3xl font-bold">{item.title}</h1>
+        <h1 className="text-4xl font-bold">{item.title}</h1>
       </div>
 
       {/* Website link */}
       {item.website && (
-        <p className="text-xs mb-8" style={{ color: "#999" }}>
+        <p className="text-sm mb-8" style={{ color: "#999" }}>
           <a
             href={item.website}
             target="_blank"
@@ -130,12 +130,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {/* Text side */}
                 <div className={`w-full ${image ? "md:w-1/2" : ""}`}>
                   {section.heading && (
-                    <h2 className="text-xl font-bold mb-4">
+                    <h2 className="text-2xl font-bold mb-4">
                       {section.heading}
                     </h2>
                   )}
                   {section.body && (
-                    <div className="text-sm" style={{ color: "#1a1a1a" }}>
+                    <div className="text-base" style={{ color: "#1a1a1a" }}>
                       <MDXContent source={section.body} />
                     </div>
                   )}

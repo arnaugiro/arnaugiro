@@ -24,11 +24,11 @@ export default function StoryCard({
   return (
     <div className="py-3">
       {showDate && (
-        <p className="text-xs mb-1 font-[family-name:var(--font-body)]" style={{ color: "#999" }}>
+        <p className="text-sm mb-1 font-[family-name:var(--font-body)]" style={{ color: "#999" }}>
           {formatDate(date)}
         </p>
       )}
-      <h4 className="text-lg font-bold mb-1">
+      <h4 className="text-xl font-bold mb-1">
         {externalUrl ? (
           <a
             href={externalUrl}
@@ -42,7 +42,7 @@ export default function StoryCard({
         )}
       </h4>
       {description && (
-        <p className="text-sm font-[family-name:var(--font-body)]" style={{ color: "#1a1a1a" }}>
+        <p className="text-base font-[family-name:var(--font-body)]" style={{ color: "#1a1a1a" }}>
           {description}
         </p>
       )}

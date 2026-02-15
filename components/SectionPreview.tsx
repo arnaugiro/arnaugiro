@@ -28,7 +28,7 @@ export default function SectionPreview({
           >
             <h3
               className="font-normal font-[family-name:var(--font-slab)]"
-              style={{ fontSize: "24px" }}
+              style={{ fontSize: "28px" }}
             >
               {title}
             </h3>

@@ -23,7 +23,7 @@ export default function PortfolioCard({
           loading="lazy"
         />
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-          <h4 className="text-base font-bold text-center px-2 text-foreground">
+          <h4 className="text-lg font-bold text-center px-2 text-foreground">
             {title}
           </h4>
         </div>

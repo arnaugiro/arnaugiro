@@ -26,13 +26,13 @@ export default function WorkPage() {
           />
           <h3
             className="font-normal font-[family-name:var(--font-slab)]"
-            style={{ color: "#43acf1", fontSize: "24px" }}
+            style={{ color: "#43acf1", fontSize: "28px" }}
           >
             Work
           </h3>
         </div>
         <div className="md:w-[85%]">
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {work.map((item) => (
               <PortfolioCard
                 key={item.slug}
