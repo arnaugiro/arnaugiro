@@ -1,14 +1,14 @@
 # Hola, I'm Arnau
 
-I'm a PM becoming a Product Builder 🛠️
+PM becoming a Product Builder 🛠️
 
 ## Projects
 
-- 🥋 **[ROLLcodes](https://rollcodes.com)** — Create your BJJ library from external sources.
-- 💬 **[Pabila](https://pabila.com)** — Chat-style site for my consulting business.
-- 🔊 **[ZEGE Studio](https://zege.studio)** — Hand-crafted speakers made with concrete.
-- 💊 **[Product Pills](https://productpills.com)** — Pill-sized Product Management meds.
-- 🎨 **[OAOA](https://oaoa.io)** — Transforming obsolete tech into art.
+- 🥋 **[ROLLcodes](https://rollcodes.com)** — Create your BJJ library from external sources
+- 💬 **[Pabila](https://pabila.com)** — Chat-style site for my consulting business
+- 🔊 **[ZEGE Studio](https://zege.studio)** — Hand-crafted speakers made with concrete
+- 💊 **[Product Pills](https://productpills.com)** — Pill-sized Product Management meds
+- 🎨 **[OAOA](https://oaoa.io)** — Transforming obsolete tech into art
 
 ## Connect
 
