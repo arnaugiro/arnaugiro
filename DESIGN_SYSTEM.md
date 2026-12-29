@@ -26,7 +26,7 @@ Each section has one colour. In the code it is `--c`, set by a class such as `is
 - **Social icons:** LinkedIn and X, next to the About title. No hover effect.
 - **Madly:** the logo, small and still. It only moves in the mini games, where it is the ball.
 - **Picker:** the coloured title on the homepage. It swaps the list below it without loading a page.
-- **Lists:** a small square image and a big name, newest first.
+- **Lists:** a small square image and a big name, newest first. Stories show the month and year instead, in a white square with a thin pink outline.
 - **Footer:** always there, with the menu and the email.
 - **Arcade machine:** on the homepage only. The page falls away and becomes the playground.
 

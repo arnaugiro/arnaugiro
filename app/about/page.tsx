@@ -4,7 +4,7 @@ import AboutParts from "@/components/AboutParts";
 import Social from "@/components/Social";
 
 const description =
-  "From Barcelona to Nairobi, and from shop assistant to founder. Where I have lived, what I have worked as, and what I do for fun.";
+  "From Barcelona to Kampala, and from shop assistant to founder. Where I have lived, what I have worked as, and what I do for fun.";
 
 export const metadata: Metadata = {
   title: "About me",

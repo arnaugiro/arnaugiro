@@ -4,7 +4,7 @@ const PARTS = [
   {
     title: "I've lived in",
     color: "yellow",
-    steps: ["Barcelona", "Buenos Aires", "London", "Nairobi"],
+    steps: ["Barcelona", "Buenos Aires", "London", "Nairobi", "Kilifi", "Kampala"],
   },
   {
     title: "I've worked as",
@@ -12,7 +12,7 @@ const PARTS = [
     steps: [
       "shop assistant",
       "waiter",
-      "cashier trainer",
+      "cashier",
       "copywriter",
       "product manager",
       "product analytics",

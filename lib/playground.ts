@@ -497,6 +497,15 @@ export function createPlayground(parts: Parts): () => void {
       .map((element) => ({ element, box: element.getBoundingClientRect() }))
       .filter(({ box }) => box.height > 0 && box.bottom > 0 && box.top < innerHeight);
 
+  /**
+   * Not with "visibility": the lines of the page inherit it, and Chrome sometimes
+   * keeps the old value while they move, so the title stayed hidden after a game.
+   */
+  function show(yes: boolean) {
+    page.style.opacity = yes ? "" : "0";
+    page.inert = !yes;
+  }
+
   function stopFalls() {
     falls.forEach((fall) => fall.cancel());
     falls = [];
@@ -523,7 +532,7 @@ export function createPlayground(parts: Parts): () => void {
 
     const hide = () => {
       if (!on) return;
-      page.style.visibility = "hidden";
+      show(false);
       stopFalls();
     };
     if (!clicked || calm) hide();
@@ -564,7 +573,7 @@ export function createPlayground(parts: Parts): () => void {
     on = clicked = false;
     message.replaceChildren();
     stopFalls();
-    page.style.visibility = "";
+    show(true);
     labels(false);
     if (instant) return finish();
     falls = visible().map(({ element, box }, i) =>
