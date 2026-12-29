@@ -1,28 +1,36 @@
 ---
 title: "Scaling TransferZero API"
 date: "2021-01-01"
-company: "AZA Finance"
-website: "https://transferzero.com"
-thumbnail: "/images/work/transferzero-logo.png"
+meta: "AZA Finance, 2025"
+website: "https://azafinance.com"
+thumbnail: "/images/thumbs/scaling-transferzero-api.webp"
 images:
-  - "/images/work/aza-api-docs.png"
-  - "/images/work/aza-dev-portal.png"
-year: "2025"
-category: "work"
+  - src: "/images/work/aza-api-docs.webp"
+    wide: true
+    line: true
+  - src: "/images/work/aza-dev-portal.png"
+    wide: true
+    line: true
 ---
 
-TransferZero API initially targeted small and medium-sized remittance companies prioritizing implementation simplicity. The client base later expanded to include large enterprises, public companies, and major card networks demanding feature diversity and bespoke capabilities.
+TransferZero is AZA Finance's API for international payments in Africa.
 
-The strategic challenge was a classic product dilemma: maintain a single product serving both segments versus fork into separate versions.
+## The problem
 
-The team developed enterprise-grade functionality including:
+We built it for small and medium-sized remittance companies, who wanted something simple to connect to. Then large enterprises, public companies, and major card networks came in, and they needed much more.
 
-- Advanced bulk processing
-- Sophisticated validation systems
-- Feature packages with SDKs
-- Statement distribution formats
-- Treasury tooling
-- Bespoke development services tied to volume thresholds
-- Support services including integration guides and dedicated account management
+So we had a dilemma: keep one product for everyone, or split it into two versions?
 
-The approach maintained a clear hierarchy of components, from basic transaction layers to complex processing flows. Enterprise clients became the primary segment while early SME clients remained highly retained through thoughtful versioning avoiding breaking changes.
+## What we did
+
+We kept one API and built it in layers: a simple base to send a payment, and more complex flows on top for the clients who need them. For the large ones, we added:
+
+- Bulk payments, with stronger checks before the money moves
+- SDKs and ready-made packages of features
+- Statements and treasury tools
+- Custom development for clients with high volume
+- Integration guides and a dedicated account manager
+
+## What happened
+
+Large enterprises became our main clients. The small ones stayed too, because new versions never broke what they had already built. The API grew from $0 to $300M a month.

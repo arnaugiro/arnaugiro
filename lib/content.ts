@@ -1,89 +1,76 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import type { Section } from "./sections";
 
 const contentDirectory = path.join(process.cwd(), "content");
+
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+
+export interface ContentImage {
+  src: string;
+  wide?: boolean; // full width instead of half
+  line?: boolean; // thin border, for screenshots with a white background
+}
 
 export interface ContentItem {
   slug: string;
   title: string;
-  date: string;
-  description?: string;
-  company?: string;
-  website?: string;
-  thumbnail?: string;
-  images?: string[];
-  category: string;
-  year?: string;
-  externalUrl?: string;
+  date: string; // only sets the order
+  meta: string; // small line under the title
+  website: string;
+  externalUrl: string;
+  thumbnail: string;
+  images: ContentImage[];
+  soon: boolean; // shown in the list, without a page
   content: string;
 }
 
-export function getContentByCategory(category: string): ContentItem[] {
-  const dir = path.join(contentDirectory, category);
-  if (!fs.existsSync(dir)) return [];
+/** What the lists need to know about an item. */
+export type ListItem = Pick<
+  ContentItem,
+  "slug" | "title" | "thumbnail" | "externalUrl" | "soon"
+> & { month: string; year: string };
 
-  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"));
-
-  const items = files.map((filename) => {
-    const slug = filename.replace(/\.mdx$/, "");
-    const filePath = path.join(dir, filename);
-    const fileContents = fs.readFileSync(filePath, "utf8");
-    const { data, content } = matter(fileContents);
-
-    return {
-      slug,
-      title: data.title || "",
-      date: data.date || "",
-      description: data.description || "",
-      company: data.company || "",
-      website: data.website || "",
-      thumbnail: data.thumbnail || "",
-      images: data.images || [],
-      category,
-      year: data.year || "",
-      externalUrl: data.externalUrl || "",
-      content,
-    };
-  });
-
-  return items.sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
-}
-
-export function getContentBySlug(
-  category: string,
-  slug: string
-): ContentItem | null {
-  const filePath = path.join(contentDirectory, category, `${slug}.mdx`);
-  if (!fs.existsSync(filePath)) return null;
-
-  const fileContents = fs.readFileSync(filePath, "utf8");
-  const { data, content } = matter(fileContents);
-
+function read(section: Section, slug: string): ContentItem {
+  const file = path.join(contentDirectory, section, `${slug}.mdx`);
+  const { data, content } = matter(fs.readFileSync(file, "utf8"));
   return {
     slug,
     title: data.title || "",
     date: data.date || "",
-    description: data.description || "",
-    company: data.company || "",
+    meta: data.meta || "",
     website: data.website || "",
+    externalUrl: data.externalUrl || "",
     thumbnail: data.thumbnail || "",
     images: data.images || [],
-    category,
-    year: data.year || "",
-    externalUrl: data.externalUrl || "",
-    content,
+    soon: Boolean(data.soon),
+    content: content.trim(),
   };
 }
 
-export function getAllSlugs(category: string): string[] {
-  const dir = path.join(contentDirectory, category);
-  if (!fs.existsSync(dir)) return [];
-
+/** All the items of a section, newest first. */
+export function getItems(section: Section): ContentItem[] {
   return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".mdx"))
-    .map((f) => f.replace(/\.mdx$/, ""));
+    .readdirSync(path.join(contentDirectory, section))
+    .filter((file) => file.endsWith(".mdx"))
+    .map((file) => read(section, file.replace(/\.mdx$/, "")))
+    .sort((a, b) => b.date.localeCompare(a.date));
 }
+
+/** The items that have their own page. */
+export const getPages = (section: Section) =>
+  getItems(section).filter((item) => !item.soon);
+
+export const getListItems = (section: Section): ListItem[] =>
+  getItems(section).map(
+    ({ slug, title, thumbnail, externalUrl, soon, date }) => ({
+      slug,
+      title,
+      thumbnail,
+      externalUrl,
+      soon,
+      month: MONTHS[Number(date.slice(5, 7)) - 1],
+      year: date.slice(0, 4),
+    })
+  );

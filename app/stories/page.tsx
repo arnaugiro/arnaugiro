@@ -1,48 +1,19 @@
-import { Metadata } from "next";
-import { getContentByCategory } from "@/lib/content";
-import StoryCard from "@/components/StoryCard";
+import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/sections";
+import ItemList from "@/components/ItemList";
+import { getListItems } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Stories",
-  description:
-    "Articles and insights on product management, scaling teams, and building fintech products in Africa by Arnau Giró.",
-  openGraph: {
-    title: "Stories – Arnau Giró",
-    description:
-      "Articles and insights on product management, scaling teams, and building fintech products in Africa.",
-  },
+  description: "Articles by Arnau Giró about product, teams, and working with AI.",
+  openGraph: { title: "Stories – Arnau Giró", description: "Articles by Arnau Giró about product, teams, and working with AI.", images: SHARE_IMAGE },
 };
 
-export default function StoriesPage() {
-  const stories = getContentByCategory("stories");
-
+export default function Page() {
   return (
-    <div>
-      <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-0 mb-8">
-        <div className="md:w-[15%] shrink-0">
-          <div
-            className="section-divider"
-            style={{ backgroundColor: "#e8488b" }}
-          />
-          <h3
-            className="font-normal font-[family-name:var(--font-slab)]"
-            style={{ color: "#e8488b", fontSize: "28px" }}
-          >
-            Stories
-          </h3>
-        </div>
-        <div className="md:w-[85%] [&>:first-child]:pt-0">
-          {stories.map((story) => (
-            <StoryCard
-              key={story.slug}
-              title={story.title}
-              date={story.date}
-              description={story.description}
-              externalUrl={story.externalUrl}
-            />
-          ))}
-        </div>
-      </div>
+    <div className="in is-stories">
+      <h1 className="title">Stories</h1>
+      <ItemList section="stories" items={getListItems("stories")} place="/stories" />
     </div>
   );
 }

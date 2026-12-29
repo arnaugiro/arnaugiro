@@ -1,49 +1,19 @@
-import { Metadata } from "next";
-import { getContentByCategory } from "@/lib/content";
-import PortfolioCard from "@/components/PortfolioCard";
+import type { Metadata } from "next";
+import { SHARE_IMAGE } from "@/lib/sections";
+import ItemList from "@/components/ItemList";
+import { getListItems } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Projects",
-  description:
-    "Side projects by Arnau Giró: concrete speakers, tech art, NFT collections, and sports platforms.",
-  openGraph: {
-    title: "Projects – Arnau Giró",
-    description:
-      "Side projects: concrete speakers, tech art, NFT collections, and sports platforms.",
-  },
+  description: "Concrete speakers, art made with obsolete tech, small apps, and whatever comes next.",
+  openGraph: { title: "Projects – Arnau Giró", description: "Concrete speakers, art made with obsolete tech, small apps, and whatever comes next.", images: SHARE_IMAGE },
 };
 
-export default function ProjectsPage() {
-  const projects = getContentByCategory("projects");
-
+export default function Page() {
   return (
-    <div>
-      <div className="flex flex-col md:flex-row md:items-start gap-4 md:gap-0 mb-8">
-        <div className="md:w-[15%] shrink-0">
-          <div
-            className="section-divider"
-            style={{ backgroundColor: "#f3e941" }}
-          />
-          <h3
-            className="font-normal font-[family-name:var(--font-slab)]"
-            style={{ color: "#f3e941", fontSize: "28px" }}
-          >
-            Projects
-          </h3>
-        </div>
-        <div className="md:w-[85%]">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {projects.map((item) => (
-              <PortfolioCard
-                key={item.slug}
-                title={item.title}
-                thumbnail={item.thumbnail || ""}
-                href={`/projects/${item.slug}`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
+    <div className="in is-projects">
+      <h1 className="title">Projects</h1>
+      <ItemList section="projects" items={getListItems("projects")} place="/projects" />
     </div>
   );
 }
