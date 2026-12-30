@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/stories",
     "/about",
     ...getPages("projects").map(({ slug }) => `/projects/${slug}`),
-    ...getPages("work").map(({ slug }) => `/work/${slug}`),
+    ...getPages("stories").map(({ slug }) => `/stories/${slug}`),
   ];
   return paths.map((path) => ({
     url: `https://arnaugiro.com${path}`,

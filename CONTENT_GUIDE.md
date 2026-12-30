@@ -1,10 +1,10 @@
 # How to add content
 
-Everything is a small text file in `content/`. The newest `date` goes first; the date itself is only shown in Stories, as the month and year.
+Everything is a small text file in `content/`. The newest `date` goes first; the date itself is only shown in Stories, as the month and year. If you only know the year, write `date: "2016"`.
 
-## A project or a work item
+## A project
 
-1. Create `content/projects/my-project.mdx` (or `content/work/...`). The file name becomes the address: `/projects/my-project`.
+1. Create `content/projects/my-project.mdx`. The file name becomes the address: `/projects/my-project`.
 2. Fill it in:
 
 ```yaml
@@ -25,9 +25,7 @@ Two or three short paragraphs.
 > One line worth remembering.
 ```
 
-Work items need a bit more, so people understand them: one line about the company, then short parts such as `## The problem`, `## What we did`, and `## What happened`.
-
-- **meta:** the small line under the title. For work: `"Company, year"`.
+- **meta:** the small line under the title.
 - **website:** optional. Leave it out if the site is gone.
 - **thumbnail:** a square image, 216 x 216 pixels, in `public/images/thumbs/`.
 - **images:** half width by default. Three of them share one row. `wide: true` makes one full width, `line: true` adds a thin border for white screenshots.
@@ -36,9 +34,13 @@ Work items need a bit more, so people understand them: one line about the compan
 
 Use only `title`, `date`, and `soon: true`. It shows in grey with "soon", and nobody can click it. When it is ready, remove `soon` and add the rest.
 
+## A company in Work
+
+Work is one list in `lib/companies.ts`: name, years, logo, three facts (what it is, B2B or B2C, where), and at least four products. The logo is a square of 216 x 216 pixels in `public/images/companies/`.
+
 ## A story
 
-Stories open the original article or LinkedIn post. Only add the posts that are better than the rest. To get the link of a LinkedIn post, use "Copy link to post". Create a file in `content/stories/`:
+Most stories open the original article or LinkedIn post. Only add the posts that are better than the rest. To get the link of a LinkedIn post, use "Copy link to post". Create a file in `content/stories/`:
 
 ```yaml
 ---
@@ -47,6 +49,8 @@ date: "2027-03-01"
 externalUrl: "https://..."
 ---
 ```
+
+A story can also have its own page here, like the ones about Nubelo and Bandit. Leave out `externalUrl`, and fill it in like a project, with `meta: "Company, year"`. Short parts such as `## The problem` and `## What happened` make it easy to read.
 
 ## The rest
 

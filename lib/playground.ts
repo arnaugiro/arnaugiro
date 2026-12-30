@@ -493,7 +493,7 @@ export function createPlayground(parts: Parts): () => void {
   }
 
   const visible = () =>
-    [...page.querySelectorAll<HTMLElement>(".intro > *, .picker, .rows li, .part, .social")]
+    [...page.querySelectorAll<HTMLElement>(".intro > *, .picker, .rows > li, .part, .social")]
       .map((element) => ({ element, box: element.getBoundingClientRect() }))
       .filter(({ box }) => box.height > 0 && box.bottom > 0 && box.top < innerHeight);
 

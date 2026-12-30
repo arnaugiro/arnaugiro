@@ -17,11 +17,13 @@ app/                  pages, styles (globals.css), search text (layout.tsx)
 components/
   Shell.tsx           frame of every page: Madly, arcade machine, footer, playground
   HomePicker.tsx      coloured title on the homepage that swaps the list
-  ItemList.tsx        lists of projects, work, and stories
-  ItemPage.tsx        page of one project or work item
+  ItemList.tsx        lists of projects and stories
+  ItemPage.tsx        page of one project or story
+  CompanyList.tsx     Work: the companies and their products
   AboutParts.tsx      About
 content/              the texts, one file each
 lib/
+  companies.ts        the companies in Work
   content.ts          reads the texts
   nav.ts              remembers where the visitor was, for going back
   playground.ts       the mini games

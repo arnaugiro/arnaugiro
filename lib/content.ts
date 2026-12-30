@@ -16,7 +16,7 @@ export interface ContentImage {
 export interface ContentItem {
   slug: string;
   title: string;
-  date: string; // only sets the order
+  date: string; // sets the order; a year alone is fine
   meta: string; // small line under the title
   website: string;
   externalUrl: string;
@@ -30,7 +30,7 @@ export interface ContentItem {
 export type ListItem = Pick<
   ContentItem,
   "slug" | "title" | "thumbnail" | "externalUrl" | "soon"
-> & { month: string; year: string };
+> & { month?: string; year: string };
 
 function read(section: Section, slug: string): ContentItem {
   const file = path.join(contentDirectory, section, `${slug}.mdx`);
@@ -58,9 +58,9 @@ export function getItems(section: Section): ContentItem[] {
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 
-/** The items that have their own page. */
+/** The items that have their own page here. */
 export const getPages = (section: Section) =>
-  getItems(section).filter((item) => !item.soon);
+  getItems(section).filter((item) => !item.soon && !item.externalUrl);
 
 export const getListItems = (section: Section): ListItem[] =>
   getItems(section).map(

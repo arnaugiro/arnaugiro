@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
+import CompanyList from "@/components/CompanyList";
 import { SHARE_IMAGE } from "@/lib/sections";
-import ItemList from "@/components/ItemList";
-import { getListItems } from "@/lib/content";
+
+const description = "The companies I have worked with, from Nubelo to Dash.fi, and the products I built there.";
 
 export const metadata: Metadata = {
   title: "Work",
-  description: "Product work in fintech and digital talent: AZA Finance, Bandit, and Nubelo.",
-  openGraph: { title: "Work – Arnau Giró", description: "Product work in fintech and digital talent: AZA Finance, Bandit, and Nubelo.", images: SHARE_IMAGE },
+  description,
+  openGraph: { title: "Work – Arnau Giró", description, images: SHARE_IMAGE },
 };
 
 export default function Page() {
   return (
     <div className="in is-work">
       <h1 className="title">Work</h1>
-      <ItemList section="work" items={getListItems("work")} place="/work" />
+      <CompanyList />
     </div>
   );
 }

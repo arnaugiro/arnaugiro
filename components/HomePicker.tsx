@@ -5,6 +5,7 @@ import type { KeyboardEvent, ReactNode } from "react";
 import type { ListItem } from "@/lib/content";
 import { labelOf, SECTIONS, type HomeSection, type Section } from "@/lib/sections";
 import { cameFromItem, nav } from "@/lib/nav";
+import CompanyList from "./CompanyList";
 import ItemList from "./ItemList";
 import Social from "./Social";
 
@@ -93,6 +94,8 @@ export default function HomePicker({ lists, about }: Props) {
         <div key={id} className={`panel is-${id}`} hidden={id !== section}>
           {id === "about" ? (
             about
+          ) : id === "work" ? (
+            <CompanyList />
           ) : (
             <ItemList section={id} items={lists[id]} place="/" active={id === section} />
           )}

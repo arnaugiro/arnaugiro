@@ -103,7 +103,7 @@ body {
 /* ---- Lists ---- */
 
 .rows { margin-top: 20px; }
-.rows li { height: var(--row); display: flex; align-items: center; }
+.rows > li { min-height: var(--row); display: flex; align-items: center; }
 .rows .off { opacity: 0; animation: none !important; }
 .row { display: flex; align-items: center; gap: 20px; width: 100%; text-decoration: none; }
 .row:focus-visible { outline-offset: -3px; }
@@ -118,7 +118,27 @@ body {
 .is-soon .name > span { background: none; }
 .is-soon small { margin-left: 12px; font: 400 15px var(--inter); letter-spacing: 0; color: var(--grey-text); }
 
-/* ---- One project or work item ---- */
+/* ---- Work: a row per company, with its products inside ---- */
+
+.companies { margin-top: 26px; }
+.companies > li { display: block; }
+.companies .row { min-height: var(--row); padding: 12px 0; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.companies .row::-webkit-details-marker { display: none; }
+.company { flex: 1; min-width: 0; }
+.company .name { display: block; }
+.company small { margin-left: 6px; font: 400 15px var(--inter); letter-spacing: 0; color: var(--grey-text); white-space: nowrap; }
+.facts { display: block; margin-top: 3px; color: var(--grey-text); font-size: 15px; line-height: 1.45; }
+.facts span { white-space: nowrap; }
+.facts span + span::before { content: "· "; }
+.chevron { flex: none; width: 20px; height: 20px; margin-right: 4px; fill: none; stroke: var(--grey); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s, stroke .2s; }
+.row:is(:hover, :focus-visible) .chevron, [open] .chevron { stroke: var(--ink); }
+[open] .chevron { transform: rotate(180deg); }
+[open] .name > span { background-size: 100% .3em; }
+.products { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 24px; padding: 4px 28px 26px calc(var(--thumb) + 20px); font-size: 16px; line-height: 1.45; }
+.products li { position: relative; padding-left: 18px; }
+.products li::before { content: ""; position: absolute; left: 0; top: .45em; width: 8px; height: 8px; background: var(--c); }
+
+/* ---- One project or story ---- */
 
 .back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 34px; font-size: 16px; text-decoration: none; }
 .back .arrow { font-size: 20px; }
@@ -190,7 +210,10 @@ body {
   @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
   @keyframes bounce { 25% { transform: translate(2px, -3px); } 50% { transform: translate(3px, 0); } 75% { transform: translate(-2px, -3px); } }
   .in, .panel { animation: appear .22s ease-out; }
-  .rows li { animation: rise .45s calc(var(--i, 0) * 60ms) backwards; }
+  .rows > li { animation: rise .45s calc(var(--i, 0) * 60ms) backwards; }
+  .companies { interpolate-size: allow-keywords; }
+  .companies details::details-content { height: 0; overflow: clip; transition: height .25s ease-out, content-visibility .25s allow-discrete; }
+  .companies details[open]::details-content { height: auto; }
   .playing .while-playing { animation: appear .3s; }
   .message > * { animation: appear .3s .12s backwards; }
   .message.late > * { animation-delay: .75s; }
@@ -210,6 +233,11 @@ body {
   .head.home { margin-top: 36px; }
   .rows { margin-top: 14px; }
   .row { gap: 16px; }
+  .companies { margin-top: 18px; }
+  .company small, .facts { font-size: 14px; }
+  .facts span:first-child { display: block; }
+  .facts span:nth-child(2)::before { content: none; }
+  .products { grid-template-columns: 1fr; gap: 5px; padding: 2px 0 22px calc(var(--thumb) + 16px); }
   .pictures { gap: 10px; }
   .footer > div { flex-direction: column; align-items: flex-start; justify-content: center; padding: 6px 20px 10px; }
   .menu { gap: 20px; font-size: 16px; }

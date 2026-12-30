@@ -15,14 +15,20 @@ interface Props {
   active?: boolean; // false while another section is picked on the homepage
 }
 
-function Row({ item, children }: { item: ListItem; children?: ReactNode }) {
+interface RowProps {
+  item: ListItem;
+  dated?: boolean; // the square shows the date instead of a picture
+  children?: ReactNode;
+}
+
+function Row({ item, dated, children }: RowProps) {
   const words = item.title.split(" ");
   const last = words.pop();
   return (
     <>
       {item.soon ? (
         <span className="th soon" />
-      ) : item.externalUrl ? (
+      ) : dated ? (
         <span className="th date">
           {item.month} <b>{item.year}</b>
         </span>
@@ -81,6 +87,8 @@ export default function ItemList({ section, items, place, active = true }: Props
     };
   }, [active]);
 
+  const dated = section === "stories";
+
   const remember = () => {
     nav.from = place;
     nav.section = section;
@@ -99,11 +107,11 @@ export default function ItemList({ section, items, place, active = true }: Props
             </div>
           ) : item.externalUrl ? (
             <a className="row" href={item.externalUrl} target="_blank" rel="noopener">
-              <Row item={item} />
+              <Row item={item} dated={dated} />
             </a>
           ) : (
             <Link className="row" href={`/${section}/${item.slug}`} onClick={remember}>
-              <Row item={item} />
+              <Row item={item} dated={dated} />
             </Link>
           )}
         </li>

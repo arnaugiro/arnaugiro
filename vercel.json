@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/work/:slug", "destination": "/stories/:slug", "permanent": true }
+  ]
+}

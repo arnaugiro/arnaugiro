@@ -1,5 +1,6 @@
-export type Section = "projects" | "work" | "stories";
-export type HomeSection = Section | "about";
+/** Sections made of texts in content/. Work and About are lists in the code. */
+export type Section = "projects" | "stories";
+export type HomeSection = Section | "work" | "about";
 
 export const SECTIONS: { id: HomeSection; label: string }[] = [
   { id: "projects", label: "Projects" },

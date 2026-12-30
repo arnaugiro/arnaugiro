@@ -16,7 +16,6 @@ export default function Page() {
       <HomePicker
         lists={{
           projects: getListItems("projects"),
-          work: getListItems("work"),
           stories: getListItems("stories"),
         }}
         about={<AboutParts />}

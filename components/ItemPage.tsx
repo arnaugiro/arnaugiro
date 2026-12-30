@@ -28,7 +28,7 @@ export async function itemMetadata(
   };
 }
 
-/** The page of one project or one work item. */
+/** The page of one project or one story. */
 export default async function ItemPage({
   section,
   params,
