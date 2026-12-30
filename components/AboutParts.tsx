@@ -24,7 +24,7 @@ const PARTS = [
   {
     title: "For fun",
     color: "pink",
-    steps: ["jiu-jitsu, salsa, and anything in the sea"],
+    steps: ["jiu-jitsu and anything in/on/by\u00a0the\u00a0sea"],
   },
 ];
 
