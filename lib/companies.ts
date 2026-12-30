@@ -67,7 +67,7 @@ export const COMPANIES: Company[] = [
     facts: ["Talent marketplace", "B2B, B2C", "Spain and LatAm"],
     products: [
       "Web platform",
-      "Android app",
+      "iOS and Android apps",
       "Matching algorithm",
       "Chrome extension for recruiters",
     ],
