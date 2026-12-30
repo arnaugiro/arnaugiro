@@ -1,6 +1,6 @@
 # How to add content
 
-Everything is a small text file in `content/`. The newest `date` goes first; the date itself is only shown in Stories, as the month and year. If you only know the year, write `date: "2016"`.
+Everything is a small text file in `content/`. The newest `date` goes first; the date itself is only shown in Stories, as the month and year, when a story has no picture. If you only know the year, write `date: "2016"`.
 
 ## A project
 

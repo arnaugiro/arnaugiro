@@ -10,7 +10,6 @@ const PARTS = [
     title: "I've worked as",
     color: "blue",
     steps: [
-      "shop assistant",
       "waiter",
       "cashier",
       "copywriter",

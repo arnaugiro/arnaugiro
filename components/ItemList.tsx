@@ -15,26 +15,21 @@ interface Props {
   active?: boolean; // false while another section is picked on the homepage
 }
 
-interface RowProps {
-  item: ListItem;
-  dated?: boolean; // the square shows the date instead of a picture
-  children?: ReactNode;
-}
-
-function Row({ item, dated, children }: RowProps) {
+/** The square shows the picture, or the date when there is none. */
+function Row({ item, children }: { item: ListItem; children?: ReactNode }) {
   const words = item.title.split(" ");
   const last = words.pop();
   return (
     <>
       {item.soon ? (
         <span className="th soon" />
-      ) : dated ? (
+      ) : item.thumbnail ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="th" src={item.thumbnail} alt="" />
+      ) : (
         <span className="th date">
           {item.month} <b>{item.year}</b>
         </span>
-      ) : (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="th" src={item.thumbnail} alt="" />
       )}
       <span className="name">
         {item.externalUrl ? (
@@ -87,8 +82,6 @@ export default function ItemList({ section, items, place, active = true }: Props
     };
   }, [active]);
 
-  const dated = section === "stories";
-
   const remember = () => {
     nav.from = place;
     nav.section = section;
@@ -107,11 +100,11 @@ export default function ItemList({ section, items, place, active = true }: Props
             </div>
           ) : item.externalUrl ? (
             <a className="row" href={item.externalUrl} target="_blank" rel="noopener">
-              <Row item={item} dated={dated} />
+              <Row item={item} />
             </a>
           ) : (
             <Link className="row" href={`/${section}/${item.slug}`} onClick={remember}>
-              <Row item={item} dated={dated} />
+              <Row item={item} />
             </Link>
           )}
         </li>
