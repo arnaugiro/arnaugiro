@@ -30,7 +30,7 @@ Work items need a bit more, so people understand them: one line about the compan
 - **meta:** the small line under the title. For work: `"Company, year"`.
 - **website:** optional. Leave it out if the site is gone.
 - **thumbnail:** a square image, 216 x 216 pixels, in `public/images/thumbs/`.
-- **images:** half width by default. `wide: true` makes one full width, `line: true` adds a thin border for white screenshots.
+- **images:** half width by default. Three of them share one row. `wide: true` makes one full width, `line: true` adds a thin border for white screenshots.
 
 ## Something that is not ready yet
 
